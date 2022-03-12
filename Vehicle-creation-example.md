@@ -41,3 +41,14 @@
 	std::vector<std::shared_ptr<Object>> wheel{scene_objects[2], scene_objects[3], scene_objects[4], scene_objects[5]};
 	std::shared_ptr<Vehicle> v = worldPhysics[0]->addVehicle(drive_steer_brake, 5.0f, 7.0f, 0.25f, 0.5f, 2.5f, 0.25f, 2.0f, 0.85f, btVector3(1.0f, 0.0f, 0.0f), connectionPoint, frontWheel, 1, wheel, glm::vec3(0.0f, 1.0f, 0.0f));
 	scenes[scenes.size()-1]->addVehicle(v);
+
+	// update vehicle spotlights (in Game::draw function)
+	glm::mat4 vehicleModel;
+	scenes[0]->getVehicles()[0]->vehicle->getRigidBody()->getCenterOfMassTransform().getOpenGLMatrix(glm::value_ptr(vehicleModel));
+	glm::vec3 spot1 = glm::vec3(vehicleModel * glm::vec4(1.9684f, 2.1581f, -5.6881f, 1.0f));
+	glm::vec3 spot2 = glm::vec3(vehicleModel * glm::vec4(-1.9684f, 2.1581f, -5.6881f, 1.0f));
+	glm::vec3 d1 = glm::vec3(vehicleModel * glm::vec4(0.0f, 0.0f, -1.0f, 0.0f));
+	scenes[activeScene]->getSLights()[0]->setPosition(spot1);
+	scenes[activeScene]->getSLights()[0]->setDirection(d1);
+	scenes[activeScene]->getSLights()[1]->setPosition(spot2);
+	scenes[activeScene]->getSLights()[1]->setDirection(d1);
